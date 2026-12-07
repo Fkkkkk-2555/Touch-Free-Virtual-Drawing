@@ -1,11 +1,7 @@
 # Touch-Free-Virtual-Drawing
 Draw in the air. A webcam tracks the marker's color blob in HSV space, records its centroid every frame, smooths the trajectory, and paints it on a virtual canvas. Colours, brush size, tools (pen, line, rectangle, circle, eraser), undo, clear and save are controlled by hovering the marker over toolbar buttons (no mouse needed).
 
-# Virtual Touch-Free Air Canvas
 
-A touch-free drawing application. The user draws on a virtual canvas by moving a **green marker** in front of a webcam. The marker is found with **HSV colour thresholding**, its **centroid** is computed with image moments, the path is **smoothed with a 3-point running mean**, and brush colour/size are changed by **holding the marker over on-screen buttons** (no mouse or keyboard needed).
-
-Course project: Computer Vision, 2026. Team: [FILL: team name]. Report: [FILL: file name or link].
 
 ## Contents
 1. [Features](#features)
@@ -16,8 +12,7 @@ Course project: Computer Vision, 2026. Team: [FILL: team name]. Report: [FILL: f
 6. [How it works](#how-it-works)
 7. [Datasets and how to run on them](#datasets-and-how-to-run-on-them)
 8. [Reproducing the results in the report](#reproducing-the-results-in-the-report)
-9. [Team roles](#team-roles)
-10. [Limitations and troubleshooting](#limitations-and-troubleshooting)
+9. [Limitations and troubleshooting](#limitations-and-troubleshooting)
 
 ## Features
 - Live webcam capture, mirrored so movement feels natural.
@@ -150,14 +145,7 @@ Notes: the datasets do not contain a green marker by design, so adjust the HSV s
 | Image / video mode (Sec. 4.4) | Commands in the datasets section above. |
 | 12-frame synthetic smoothing test (Sec. 4.2) | [FILL: script name and command. The test must be in the repository so the numbers (y-range 12 px -> 4 px) can be reproduced.] |
 
-## Team roles
-| Role | Responsibility | Code |
-|---|---|---|
-| Role 1 | Webcam capture, HSV thresholding, blur, morphology, HSV trackbars | `iter_frames`, mask code in `run_air_canvas`, `create_hsv_controls` |
-| Role 2 | Contours, centroid, 3-point smoothing, loss handling, raw/smoothed comparison | `CentroidTracker`, `draw_preview` |
-| Role 3 | Drawing canvas, toolbar and dwell selection, brush controls, jump filter | `DrawingCanvas`, `Toolbar`, `create_brush_controls` |
 
-Members: [FILL: names and student IDs for each role]. See the report's "Contributions of Team Members" section.
 
 ## Limitations and troubleshooting
 - **Other green objects** in the view are detected as the marker (the largest blob wins) and can cause stray lines; the jump filter reduces but does not remove them.
