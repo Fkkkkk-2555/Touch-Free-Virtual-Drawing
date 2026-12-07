@@ -147,6 +147,10 @@ Notes: the datasets do not contain a green marker by design, so adjust the HSV s
 
 
 
+## Demonstration 
+https://github.com/user-attachments/assets/5e8f788f-a612-4ffd-9f90-b435e15b787f
+
+
 ## Limitations and troubleshooting
 - **Other green objects** in the view are detected as the marker (the largest blob wins) and can cause stray lines; the jump filter reduces but does not remove them.
 - **Lighting changes** require re-tuning the HSV sliders; thresholds are fixed otherwise.
